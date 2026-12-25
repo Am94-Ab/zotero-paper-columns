@@ -125,3 +125,7 @@ zip -r ../paper-columns-1.4.0.xpi .
 - Advanced translation has been tested with simulated answers and with Google's real error replies, but not yet with a working key.
 
 Found something else? Please [open an issue](https://github.com/Am94-Ab/zotero-paper-columns/issues) with your Zotero version and what you clicked.
+
+## License
+
+[MIT](LICENSE). You may use, change and share the plugin, also in your own projects, as long as you keep the copyright notice.
