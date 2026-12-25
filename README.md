@@ -13,7 +13,7 @@ It grew out of the everyday work on a systematic literature review.
 - A dashboard with charts, an evidence map and a list of missing information.
 - A matrix that links each paper to the research questions it answers.
 - Export to Excel, CSV or Word, with your highlights and comments if you want them.
-- A full backup of the library to any folder, including a Google Drive folder.
+- A backup of your papers and PDFs in the same folders as in Zotero, or of the whole library, to any folder, including a Google Drive folder.
 - Google translation of the text you select in the PDF reader, and of titles and abstracts.
 
 ## Installation
@@ -89,9 +89,14 @@ Open **Export to Excel, CSV or Word…**. Choose the papers, the columns and, if
 
 ### Backup
 
-**Back up the library…** saves the database, stored PDFs, linked files and the other files in the Zotero folder, either as one ZIP file or as a folder. If Google Drive for desktop is installed, a button selects its folder and Drive uploads the backup afterwards. Each backup contains a short text file that explains how to restore it. For a very large library, choose the folder format.
+**Back up the library…** offers two kinds of backup:
 
-The backup does not include Zotero's own preferences. That means your column setup and list of researches are not in it, although the values of the papers are.
+- **Papers and their files** copies every PDF and other attachment into folders that match your collections and subcollections. A paper in two collections appears in both folders, and papers in no collection go to `Unfiled`. If you wish, your highlights and comments are written into the copied PDFs; the originals are not changed. The backup also has `Papers.xlsx`, a list of all papers and annotations, and `Papers.rdf`, which Zotero can import with its collections, notes and tags.
+- **Everything, to restore Zotero itself** saves the database, stored PDFs, linked files and the other files in the Zotero folder, with a short text file that explains how to restore them.
+
+Both can be saved as a folder or as one ZIP file. If Google Drive for desktop is installed, a button selects its folder and Drive uploads the backup afterwards. For a very large library, choose the folder format. Files that Zotero could not find are listed in the text file of the backup.
+
+The second kind does not include Zotero's own preferences. That means your column setup and list of researches are not in it, although the values of the papers are.
 
 ### Translation
 
