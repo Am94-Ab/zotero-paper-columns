@@ -127,7 +127,7 @@ var PaperInsight = {
 		});
 		// A mean makes sense only when every score has the same maximum
 		if (scores.length && scores.every(s => s[1] === scores[0][1])) {
-			tiles.push([`Mean quality (${scores.length} papers)`, `${(scores.reduce((n, s) => n + s[0], 0) / scores.length).toFixed(2)} / ${scores[0][1]}`]);
+			tiles.push([`Mean quality (${scores.length} ${scores.length === 1 ? "paper" : "papers"})`, `${(scores.reduce((n, s) => n + s[0], 0) / scores.length).toFixed(2)} / ${scores[0][1]}`]);
 		}
 		let ids = new Set(items.map(i => i.id)), notes = 0;
 		await Zotero.DB.queryAsync(`SELECT F.parentItemID AS id, COUNT(*) AS n FROM itemAnnotations A JOIN itemAttachments F ON A.parentItemID=F.itemID

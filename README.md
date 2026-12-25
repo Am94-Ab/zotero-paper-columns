@@ -20,12 +20,12 @@ It grew out of the everyday work on a systematic literature review.
 
 You need Zotero 10 or 11. The plugin has been tested on Zotero 10.0.11 for Windows; other systems should work but have not been tried.
 
-1. Download `paper-columns-1.4.0.xpi` from the [latest release](https://github.com/Am94-Ab/zotero-paper-columns/releases/latest). In Firefox, right-click the link and choose **Save Link As**, otherwise Firefox tries to install the file itself.
+1. Download the `.xpi` file from the [latest release](https://github.com/Am94-Ab/zotero-paper-columns/releases/latest). In Firefox, right-click the link and choose **Save Link As**, otherwise Firefox tries to install the file itself.
 2. In Zotero, open **Tools → Plugins**.
 3. Click the gear icon, choose **Install Plugin From File…** and pick the downloaded file.
 4. Right-click the header of the item list to choose which columns you see.
 
-To update, install the newer file the same way. Your values and settings stay. There are no automatic updates yet.
+From version 1.4.1 on, Zotero looks for a new version once a day and installs it by itself. To check at once, or to switch this off, open **Tools → Plugins** and use the gear icon. If you have version 1.4.0, install the newer file once by hand. Your values and settings stay in both cases.
 
 ## First steps
 
@@ -108,7 +108,7 @@ If Translate for Zotero is also installed, Paper Columns waits until you press i
 
 Values are ordinary Zotero tags such as `reading : read` or `rq : RQ1`, and the free-text columns are lines in the *Extra* field. They sync with Zotero and remain if you remove the plugin. Don't delete these tags: the columns read from them. The plugin hides them from the tag list at the bottom left to keep it short, and a setting shows them again.
 
-The plugin has no server and collects nothing. It contacts the internet only for translation, and then sends the selected text, title or abstract to Google. With a free Gemini key, Google may use that text and people may read it, so don't send unpublished or confidential work.
+The plugin has no server and collects nothing. It contacts the internet for one thing only, translation, and then sends the selected text, title or abstract to Google. Apart from that, Zotero itself asks GitHub once a day whether there is a new version. With a free Gemini key, Google may use that text and people may read it, so don't send unpublished or confidential work.
 
 ## Building from source
 
@@ -116,12 +116,11 @@ An `.xpi` file is a ZIP archive with `manifest.json` at its top level. There are
 
 ```bash
 cd src
-zip -r ../paper-columns-1.4.0.xpi .
+zip -r ../paper-columns.xpi .
 ```
 
 ## Known issues
 
-- In **Trends**, the label "Before 2011" can touch the label next to it. The numbers are correct.
 - Advanced translation has been tested with simulated answers and with Google's real error replies, but not yet with a working key.
 
 Found something else? Please [open an issue](https://github.com/Am94-Ab/zotero-paper-columns/issues) with your Zotero version and what you clicked.

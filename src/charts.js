@@ -57,7 +57,7 @@ var PaperCharts = {
 		let parts = series.map((s, k) => {
 			let base = (k + 1) * h, sum = s.counts.reduce((a, b) => a + b, 0);
 			return this.text(left - 12, base - 14, this.fit(s.name, left - 20), { anchor: "end", bold: k === 0 && s.all, full: s.name })
-				+ this.text(left - 12, base, `${sum} papers`, { anchor: "end", fill: theme.muted, size: 11 })
+				+ this.text(left - 12, base, `${sum} ${sum === 1 ? "paper" : "papers"}`, { anchor: "end", fill: theme.muted, size: 11 })
 				+ `<line x1="${left}" x2="${width - 12}" y1="${base}" y2="${base}" stroke="${theme.line}"/>`
 				+ s.counts.map((n, i) => {
 					if (!n) return "";
@@ -65,9 +65,11 @@ var PaperCharts = {
 					return this.bar(x, base - bh, w, bh, s.color || theme.accent, true) + this.text(x + w / 2, base - bh - 4, String(n), { anchor: "middle", size: 11 });
 				}).join("");
 		});
-		let bottom = series.length * h;
-		parts.push(...steps.map((s, i) => this.text(left + slot * (i + 0.5), bottom + 16, s, { anchor: "middle", fill: theme.muted, size: 11 })));
-		return this.svg(width, bottom + 24, theme, parts);
+		let bottom = series.length * h, names = steps.map(s => this.wrap(s, slot - 4, 11));
+		names.forEach((lines, i) => lines.forEach((l, k) => {
+			parts.push(this.text(left + slot * (i + 0.5), bottom + 16 + 13 * k, l, { anchor: "middle", fill: theme.muted, size: 11, full: steps[i] }));
+		}));
+		return this.svg(width, bottom + 11 + 13 * Math.max(...names.map(l => l.length)), theme, parts);
 	},
 
 	/** Bubbles where rows and columns meet; an empty place is a gap. n[r][c] is the number of papers. */
