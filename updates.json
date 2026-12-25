@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "paper-columns@local.plugin": {
+      "updates": [
+        {
+          "version": "1.4.1",
+          "update_link": "https://github.com/Am94-Ab/zotero-paper-columns/releases/download/v1.4.1/paper-columns-1.4.1.xpi",
+          "update_hash": "sha256:356e630102abb30ce974b489f92100d4f584a13aa22b77033846994ffe263b76",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "10.0",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
