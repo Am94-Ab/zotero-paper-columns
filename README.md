@@ -25,7 +25,7 @@ You need Zotero 10 or 11. The plugin has been tested on Zotero 10.0.11 for Windo
 3. Click the gear icon, choose **Install Plugin From File…** and pick the downloaded file.
 4. Right-click the header of the item list to choose which columns you see.
 
-From version 1.4.1 on, Zotero looks for a new version once a day and installs it by itself. To check at once, or to switch this off, open **Tools → Plugins** and use the gear icon. If you have version 1.4.0, install the newer file once by hand. Your values and settings stay in both cases.
+From version 1.4.2 on, Zotero looks for a new version once a day and installs it by itself. To check at once, or to switch this off, open **Tools → Plugins** and use the gear icon. If you have an older version, install the newer file once by hand. Your values and settings stay in both cases.
 
 ## First steps
 
