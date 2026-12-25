@@ -1,0 +1,44 @@
+<vbox id="paper-columns-pane" xmlns:html="http://www.w3.org/1999/xhtml">
+	<html:p class="pcs-help">Each column shows the tags that start with its prefix, or one line of the Extra field. Click a cell in the item list, or right-click the selected items, to choose a value. To show or hide a column, right-click the column headers of the item list.</html:p>
+	<html:p class="pcs-help">These are the columns of the research “<html:span id="pcs-research"></html:span>”. Every research can have its own: use Paper Columns → Research in the toolbar of the main window. When you give a value or a tag prefix a new name, you are asked whether the papers follow. A tag that is not in the list is shown in grey.</html:p>
+	<html:div class="pcs-auto">
+		<html:label><html:input type="checkbox" id="pcs-showTags"/> Also show the columns' tags in the tag list at the bottom left</html:label>
+		<html:label><html:input type="checkbox" id="pcs-autoNew"/> Give new papers the first Reading value</html:label>
+		<html:label><html:input type="checkbox" id="pcs-autoOpen"/> When I open the PDF of such a paper, change it to the second value</html:label>
+	</html:div>
+	<html:div class="pcs-card">
+		<html:div class="pcs-row">
+			<html:label>Translate the text I select in the reader <html:select id="pcs-mode">
+				<html:option value="auto">at once</html:option>
+				<html:option value="button">when I press Translate</html:option>
+				<html:option value="off">never</html:option>
+			</html:select></html:label>
+			<html:label>into <html:select id="pcs-target"></html:select></html:label>
+			<html:label>Quality <html:select id="pcs-quality">
+				<html:option value="standard">Standard (free, no key)</html:option>
+				<html:option value="advanced">Advanced (Google Gemini, with your key)</html:option>
+			</html:select></html:label>
+		</html:div>
+		<html:div id="pcs-advanced">
+			<html:div class="pcs-row">
+				<html:label>Gemini key <html:input type="password" id="pcs-key" autocomplete="off" size="36"/></html:label>
+				<html:label>Model <html:input type="text" id="pcs-model" size="20"/></html:label>
+				<html:button type="button" id="pcs-test">Test</html:button>
+				<html:span id="pcs-test-result" role="status"></html:span>
+			</html:div>
+			<html:p class="pcs-help">You get a key at aistudio.google.com/apikey. With a free key, Google may use what you send to improve its products and people may read it, so do not send unpublished or confidential text.</html:p>
+		</html:div>
+		<html:div id="pcs-other" class="pcs-help" hidden="hidden">Translate for Zotero is showing its own translation in the reader, so this one waits for the Translate button. To see only this one, turn the other plugin off under Tools → Plugins.</html:div>
+		<html:label class="pcs-terms">Fixed terms: one per line, as in “translated word = the word I want”
+			<html:textarea id="pcs-terms" rows="3" dir="auto"></html:textarea></html:label>
+		<html:p class="pcs-help">The selected text is sent to Google. The standard service is the free one, which limits the number of requests; its wording can differ from the Advanced mode of the website.</html:p>
+	</html:div>
+	<html:div id="pcs-list"></html:div>
+	<html:div class="pcs-bar">
+		<html:button type="button" id="pcs-add-column">Add tag column</html:button>
+		<html:button type="button" id="pcs-add-text">Add text column</html:button>
+		<html:button type="button" id="pcs-reset">Restore defaults</html:button>
+		<html:button type="button" id="pcs-save">Save</html:button>
+		<html:span id="pcs-message" role="status"></html:span>
+	</html:div>
+</vbox>

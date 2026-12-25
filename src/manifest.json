@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "Paper Columns",
+  "version": "1.4.0",
+  "description": "Coloured columns for reading status, priority, aspect, paper type, review decisions and key findings, with a research question matrix, a dashboard, export to Excel, CSV and Word, backup, and Google translation in the reader.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "applications": {
+    "zotero": {
+      "id": "paper-columns@local.plugin",
+      "update_url": "https://paper-columns.invalid/updates.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

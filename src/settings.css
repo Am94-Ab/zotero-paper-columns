@@ -1,0 +1,16 @@
+.pcs-help { margin: 0 0 8px; max-width: 46em; }
+.pcs-column, .pcs-card { border: 1px solid var(--fill-quarternary, #8886); border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; }
+.pcs-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.pcs-row label { display: inline-flex; align-items: center; gap: 6px; }
+.pcs-column input[type="text"] { padding: 3px 6px; }
+.pcs-column input[type="color"] { width: 34px; height: 24px; padding: 1px; }
+.pcs-name { font-weight: 600; width: 11em; }
+.pcs-prefix { width: 9em; }
+.pcs-value-name { width: 14em; }
+.pcs-note { width: 20em; }
+.pcs-bar { display: flex; align-items: center; gap: 8px; }
+#pcs-message.error { color: var(--accent-red, #db2c3a); }
+.pcs-auto { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
+.pcs-auto label { display: flex; align-items: center; gap: 6px; }
+.pcs-terms { display: block; margin: 4px 0 8px; }
+.pcs-terms textarea { display: block; width: 100%; max-width: 40em; margin-top: 4px; box-sizing: border-box; }
