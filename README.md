@@ -8,6 +8,7 @@ It grew out of the everyday work on a systematic literature review.
 
 ## What it does
 
+- Filters on every column header, as in Excel: Title, Creator, Year and the other Zotero columns, the columns of this plugin, and those of other plugins.
 - Thirteen ready-made columns that you set by clicking a cell. You can rename, recolour, reorder, add or remove any of them.
 - A separate set of topics and research questions for each research project, in the same library.
 - A dashboard with charts, an evidence map and a list of missing information.
@@ -43,8 +44,6 @@ The default topics come from a review about technical debt, and translation is s
 
 Click a cell and choose a value. To set many papers at once, select them, right-click and open **Paper Columns**. The menu also has **New value…** and **Edit "Aspect"…** (or the name of the column you clicked). If you rename a value, the plugin asks whether the papers that already have it should follow.
 
-The toolbar button filters the list by any value, for example only papers marked *To read*.
-
 | Column | Default values |
 |---|---|
 | Reading | to read, reading, read, read again |
@@ -58,6 +57,25 @@ The toolbar button filters the list by any value, for example only papers marked
 | Exclusion reason | off topic, no empirical results, not peer-reviewed, not in English, no full text, duplicate or other version |
 | Quality | 4/4 to 0/4 |
 | Key finding, Gap, Title translation | free text |
+
+### Filtering the list
+
+Click the funnel on a column header, or right-click the header and choose **Filter…**. Tick the values you want and press **OK**.
+
+![Filter window of the Aspect column](images/column-filter.png)
+
+- **Values:** each value shows its number of papers. Typing in the search box ticks the results of the search. Papers without a value are under **(Blanks)**.
+- **Several columns:** a paper must pass the filters of all columns. Within one column, one ticked value is enough. For columns that can hold several values, such as Aspect, Research questions and Tags, you can also ask for all ticked values or for none of them.
+- **Text columns** also have **Contains** and **Does not contain**. For Creator this looks at all authors, not only the first. Capitals and accents make no difference.
+- **Year and dates** also have **From** and **To**. Write `2020`, `2020-05` or `2020-05-31`.
+- **Attachments and notes:** these headers are too narrow for a funnel, so right-click them. The Attachments filter finds papers with or without a PDF.
+- **Tags:** Zotero has no column for tags. Open the toolbar button and choose **Other columns → Tags…**.
+
+Filtered headers and the toolbar button turn blue. The filters stay on when you open another collection and end when you close Zotero. **Clear all filters** is in the toolbar menu, and the menu of a header has it too. Exports and the dashboard use the filtered list.
+
+A filter only hides papers from the list and never changes them. If Zotero has to show a paper that is hidden, for example after **Show in Library**, the filters that hide it are switched off.
+
+The toolbar button also filters by one value of a column with a single click, for example only papers marked *To read*.
 
 ### Research dashboard
 

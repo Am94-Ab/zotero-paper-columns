@@ -176,7 +176,7 @@ var PaperInsight = {
 				// Filtering works on the list, so it is offered only when the numbers are those of the list
 				let click = r.ids ? () => select(r.ids) : !whole && r.tag ? () => {
 					dialog.close();
-					return pc.setFilter(window, new Set([...pc.currentFilter(window), r.tag]));
+					return pc.filterByTag(window, r.tag);
 				} : null;
 				let line = el(click ? "button" : "div", { className: "pci-row",
 					title: `${r.name}: ${r.n} of ${c.total} papers (${this.percent(r.n, c.total)}%)${click ? `\nClick to ${r.ids ? "select" : "show only"} these papers` : ""}` },

@@ -56,10 +56,12 @@ class PaperColumns {
 		this.id = id;
 		this.rootURI = rootURI;
 		this.keys = [];
+		this.keyOf = new Map(); // id of a column -> the name Zotero gave it
 		this.patched = new Map();
 		this.config = this.load();
 		this.setups = this.getOptions("setups", { active: "My research", others: [] });
 		this.findForeign();
+		this.filter = new PaperFilter(this);
 	}
 
 	/* ---------- settings ---------- */
@@ -123,9 +125,11 @@ class PaperColumns {
 	}
 
 	save(columns) {
+		let before = this.config;
 		this.config = this.check(columns);
 		Zotero.Prefs.set(PREFS + "columns", JSON.stringify(this.config), true);
 		this.findForeign();
+		this.filter.prune(before);
 		this.unregister();
 		this.register();
 		this.redrawTagLists();
@@ -330,7 +334,7 @@ class PaperColumns {
 
 	register() {
 		let self = this;
-		this.keys = this.config.map(col => Zotero.ItemTreeManager.registerColumn({
+		for (let col of this.config) this.keyOf.set(col.id, Zotero.ItemTreeManager.registerColumn({
 			dataKey: col.id,
 			label: col.name,
 			pluginID: this.id,
@@ -346,7 +350,8 @@ class PaperColumns {
 			// Zotero calls this without the item tree as `this`
 			renderCell: (index, data, column, isFirst, doc) => self.renderCell(
 				doc.defaultView.ZoteroPane?.itemsView, col, index, column, doc),
-		})).filter(Boolean);
+		}));
+		this.keys = [...this.keyOf.values()].filter(Boolean);
 	}
 
 	/** First width of a column: room for its longest value. */
@@ -359,6 +364,7 @@ class PaperColumns {
 	unregister() {
 		for (let key of this.keys) Zotero.ItemTreeManager.unregisterColumn(key);
 		this.keys = [];
+		this.keyOf.clear();
 	}
 
 	renderCell(tree, col, index, column, doc) {
@@ -475,68 +481,55 @@ class PaperColumns {
 
 	/* ---------- filter ---------- */
 
-	/** All items of the selected library or collection, before any filter. */
-	async itemsInView(window) {
-		let rows = window.ZoteroPane.getCollectionTreeRows();
-		let items = rows.length && rows.every(r => r.isCollection()) ? [...new Set(rows.flatMap(r => r.ref.getChildItems()))]
-			: await Zotero.Items.getAll(rows[0]?.ref?.libraryID ?? Zotero.Libraries.userLibraryID, true);
-		return items.filter(i => this.usable(i) && !i.deleted);
-	}
-
+	/** The tags chosen in Zotero's own tag list. */
 	currentFilter(window) {
 		return new Set(window.ZoteroPane.getCollectionTreeRows()[0]?.tags || []);
 	}
 
-	async setFilter(window, tags) {
-		let pane = window.ZoteroPane;
-		if (pane.tagSelector) {
+	/** Clears the filters of the columns and the tags chosen in Zotero's tag list. */
+	async clearFilters(window) {
+		let pane = window.ZoteroPane, tags = this.currentFilter(window).size;
+		if (tags && pane.tagSelector) {
 			pane.tagSelector.clearTagSelection();
-			for (let t of tags) pane.tagSelector.getTagSelection().add(t);
 			await pane.updateTagFilter();
 			pane.tagSelector.forceUpdate?.();
 		}
-		else {
-			// The tag selector is hidden
-			await pane.itemsView.setFilter("tags", tags);
-			this.markButton(window, tags.size);
-		}
+		// The tag selector is hidden
+		else if (tags) await pane.itemsView.setFilter("tags", new Set());
+		if (this.filter.active(window).size) await this.filter.clear(window);
 	}
 
+	/** Shows only the papers that also have this tag of a column. */
+	filterByTag(window, tag) {
+		let col = this.config.find(c => c.kind === "tags" && tag.toLowerCase().startsWith(c.prefix.toLowerCase()));
+		let name = tag.slice(col.prefix.length).trim();
+		return this.filter.narrow(window, col, { key: name.toLowerCase(), text: label(name), order: 0 });
+	}
+
+	/** One value of a column with a click; the last entry opens the full filter. */
 	async fillFilterMenu(window, popup, col) {
-		let doc = window.document;
+		let doc = window.document, key = "pc:" + col.id, old = this.filter.active(window).get(key);
+		let values = await this.filter.found(window, key);
 		popup.replaceChildren();
-		let items = await this.itemsInView(window);
-		let active = this.currentFilter(window);
-		let found = new Map();
-		for (let item of items) {
-			for (let v of this.valuesOf(item, col)) {
-				let f = found.get(v.tag) || { ...v, count: 0 };
-				f.count++;
-				found.set(v.tag, f);
-			}
-		}
-		let values = [...found.values()].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
-		popup.replaceChildren();
-		for (let v of values) {
+		let add = (text, run) => {
 			let m = doc.createXULElement("menuitem");
-			m.setAttribute("label", `${label(v.name)}${v.note ? ` — ${v.note}` : ""} (${v.count})`);
-			m.setAttribute("class", "menuitem-iconic");
-			m.setAttribute("image", this.dot(v.color, active.has(v.tag)));
+			m.setAttribute("label", text);
 			m.addEventListener("command", (event) => {
 				event.stopPropagation();
-				let tags = this.currentFilter(window);
-				let had = tags.has(v.tag);
-				for (let other of values) tags.delete(other.tag);
-				if (!had) tags.add(v.tag);
-				this.setFilter(window, tags).catch(e => Zotero.logError(e));
+				run().catch(e => Zotero.logError(e));
 			});
 			popup.append(m);
+			return m;
+		};
+		for (let v of values) {
+			let on = !!old && !old.not && old.match !== "none" && old.set.has(v.key), only = on && old.set.size === 1;
+			let m = add(`${v.key ? v.text : "Not set"}${v.note ? ` — ${v.note}` : ""} (${v.count})`,
+				() => this.filter.set(window, key, only ? null : { not: false, set: new Map([[v.key, v]]) }));
+			m.setAttribute("class", "menuitem-iconic");
+			m.setAttribute("image", this.dot(v.color || GREY, on));
 		}
-		let rest = items.filter(i => !this.valuesOf(i, col).length).length;
-		let none = doc.createXULElement("menuitem");
-		none.setAttribute("label", `Not set (${rest})`);
-		none.setAttribute("disabled", "true");
-		popup.append(none);
+		popup.append(doc.createXULElement("menuseparator"));
+		add("Choose several…", () => this.filter.open(window, key));
 	}
 
 	/* ---------- export ---------- */
@@ -616,16 +609,35 @@ class PaperColumns {
 				popup.append(m);
 				return m;
 			};
+			let usable = this.filter.usableIn(window);
 			for (let col of this.config.filter(c => c.kind === "tags")) {
 				let m = doc.createXULElement("menu");
+				m.disabled = !usable;
 				m.setAttribute("label", col.name);
 				let p = doc.createXULElement("menupopup");
 				m.append(p);
 				popup.append(m);
-				this.fillFilterMenu(window, p, col).catch(e => Zotero.logError(e));
+				if (usable) this.fillFilterMenu(window, p, col).catch(e => Zotero.logError(e));
+			}
+			let others = doc.createXULElement("menu"), columns = doc.createXULElement("menupopup");
+			others.setAttribute("label", "Other columns");
+			others.disabled = !usable;
+			others.append(columns);
+			popup.append(others);
+			let own = new Set(this.keys), shown = window.ZoteroPane.itemsView?._getColumns().filter(c => !c.hidden && !own.has(c.dataKey)) || [];
+			let keys = usable ? [...shown.map(c => c.dataKey), "tags", ...this.config.filter(c => c.kind === "text").map(c => "pc:" + c.id)] : [];
+			for (let key of keys) {
+				let m = doc.createXULElement("menuitem");
+				m.setAttribute("label", `${this.filter.nameOf(window, key)}…`);
+				m.addEventListener("command", () => this.filter.open(window, key).catch(e => Zotero.logError(e)));
+				columns.append(m);
 			}
 			popup.append(doc.createXULElement("menuseparator"));
-			item("Show all papers", () => this.setFilter(window, new Set())).disabled = !this.currentFilter(window).size;
+			let active = this.filter.active(window);
+			for (let [key, filter] of active) {
+				item(`Clear “${this.filter.nameOf(window, key)}”: ${this.filter.describe(filter)}`, () => this.filter.set(window, key, null));
+			}
+			item("Clear all filters", () => this.clearFilters(window)).disabled = !this.currentFilter(window).size && !active.size;
 			let empty = !this.listedItems(window).length;
 			popup.append(doc.createXULElement("menuseparator"));
 			item("Research dashboard…", () => PaperInsight.showDashboard(window, this));
@@ -658,7 +670,7 @@ class PaperColumns {
 			let self = this, original = proto.render;
 			let render = function () {
 				let element = original.call(this);
-				self.markButton(window, this.selectedTags.size);
+				self.markButton(window);
 				if (self.getAuto("showTags")) return element;
 				// React keeps these objects, so they have to belong to the window
 				let { Object: WinObject } = window;
@@ -680,7 +692,8 @@ class PaperColumns {
 	}
 
 	/** The button is highlighted while the list is filtered, because the chosen tag may be hidden. */
-	markButton(window, on) {
+	markButton(window) {
+		let on = this.currentFilter(window).size || (this.filter.usableIn(window) && this.filter.active(window).size);
 		window.document.getElementById("paper-columns-button")?.toggleAttribute("filtering", !!on);
 	}
 
@@ -725,6 +738,7 @@ class PaperColumns {
 		doc.documentElement.append(css);
 		this.addButton(window);
 		this.patchTagList(window);
+		this.filter.addToWindow(window);
 
 		let itemMenu = doc.getElementById("zotero-itemmenu");
 		if (!itemMenu) return;
@@ -773,6 +787,7 @@ class PaperColumns {
 
 	removeFromWindow(window) {
 		let doc = window.document;
+		this.filter.removeFromWindow(window);
 		doc.getElementById("paper-columns-menu")?._removeListener();
 		for (let id of ["paper-columns-button", "paper-columns-menu", "paper-columns-popup", "paper-columns-style"]) {
 			doc.getElementById(id)?.remove();
@@ -784,7 +799,7 @@ class PaperColumns {
 function install() {}
 
 async function startup({ id, rootURI }) {
-	for (let file of ["dialog", "export", "backup", "charts", "insight", "translate", "editor"]) Services.scriptloader.loadSubScript(`${rootURI}${file}.js`, this);
+	for (let file of ["dialog", "filter", "export", "backup", "charts", "insight", "translate", "editor"]) Services.scriptloader.loadSubScript(`${rootURI}${file}.js`, this);
 	PC = new PaperColumns(id, rootURI);
 	Zotero.PaperColumns = PC;
 	for (let window of Zotero.getMainWindows()) PC.addToWindow(window);
@@ -817,6 +832,7 @@ async function shutdown(data, reason) {
 	if (reason === APP_SHUTDOWN) return;
 	Zotero.Notifier.unregisterObserver(PC.observer);
 	PaperTranslate.unregister();
+	let unfiltered = PC.filter.shutdown();
 	for (let window of Zotero.getMainWindows()) PC.removeFromWindow(window);
 	PC.unregister();
 	for (let restore of PC.patched.values()) restore();
@@ -826,6 +842,7 @@ async function shutdown(data, reason) {
 	// Let the item lists drop the columns before this code goes away
 	let old = PC;
 	await Zotero.Notifier.trigger("refresh", "itemtree", []);
+	await unfiltered;
 	if (PC === old) PC = undefined;
 }
 
