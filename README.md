@@ -11,6 +11,7 @@ It grew out of the everyday work on a systematic literature review.
 - Filters on every column header, as in Excel: Title, Creator, Year and the other Zotero columns, the columns of this plugin, and those of other plugins.
 - Thirteen ready-made columns that you set by clicking a cell. You can rename, recolour, reorder, add or remove any of them.
 - A separate set of topics and research questions for each research project, in the same library.
+- The sources of a citation and their highlights, shown when you edit the citation in Word, to check your sentence against the original.
 - A dashboard with charts, an evidence map and a list of missing information.
 - A matrix that links each paper to the research questions it answers.
 - Export to Excel, CSV or Word, with your highlights and comments if you want them.
@@ -76,6 +77,19 @@ Filtered headers and the toolbar button turn blue. The filters stay on when you 
 A filter only hides papers from the list and never changes them. If Zotero has to show a paper that is hidden, for example after **Show in Library**, the filters that hide it are switched off.
 
 The toolbar button also filters by one value of a column with a single click, for example only papers marked *To read*.
+
+### Checking a citation in Word
+
+Put the cursor on a citation in Word and click **Add/Edit Citation**, as usual. Below the citation, the window lists each cited source with the text you highlighted in its PDF, the page and your comment.
+
+![Citation window with the cited sources and their highlights](images/citation-highlights.png)
+
+- Click the page, for example **p. 7**, to open the PDF at that highlight.
+- **Show in Zotero** selects the source in your library, and **Open PDF** opens its file.
+- A source that is stored only in the document, for example one cited by a co-author, is marked as not linked to your library.
+- Click **Cited sources** to fold the list. It stays folded the next time.
+
+The list shows all highlights of a source, because Word does not store which of them a sentence is based on. Press Esc to close the window without changing the citation.
 
 ### Research dashboard
 

@@ -709,6 +709,7 @@ class PaperColumns {
 	}
 
 	async notify(event, type, ids) {
+		if (type === "item") this.cite?.changed();
 		let col = this.config.find(c => c.id === "reading" && c.kind === "tags");
 		if (!col || col.values.length < 2) return;
 		if (type === "item" && event === "add" && this.getAuto("autoNew") && !Zotero.Sync.Runner.syncInProgress) {
@@ -799,11 +800,12 @@ class PaperColumns {
 function install() {}
 
 async function startup({ id, rootURI }) {
-	for (let file of ["dialog", "filter", "export", "backup", "charts", "insight", "translate", "editor"]) Services.scriptloader.loadSubScript(`${rootURI}${file}.js`, this);
+	for (let file of ["dialog", "filter", "export", "backup", "charts", "insight", "translate", "editor", "cite"]) Services.scriptloader.loadSubScript(`${rootURI}${file}.js`, this);
 	PC = new PaperColumns(id, rootURI);
 	Zotero.PaperColumns = PC;
 	for (let window of Zotero.getMainWindows()) PC.addToWindow(window);
 	PC.register();
+	PC.cite = new PaperCite(PC);
 	PC.translator = PaperTranslate;
 	PC.editor = PaperEditor;
 	PaperTranslate.register(PC);
@@ -832,6 +834,7 @@ async function shutdown(data, reason) {
 	if (reason === APP_SHUTDOWN) return;
 	Zotero.Notifier.unregisterObserver(PC.observer);
 	PaperTranslate.unregister();
+	PC.cite?.shutdown();
 	let unfiltered = PC.filter.shutdown();
 	for (let window of Zotero.getMainWindows()) PC.removeFromWindow(window);
 	PC.unregister();

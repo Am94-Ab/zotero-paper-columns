@@ -42,5 +42,7 @@ function dialogTools(window) {
 
 /** "Smith et al., 2024". Zotero puts invisible direction marks around the names. */
 function sourceOf(item) {
-	return [item.firstCreator.replace(/[\u2068\u2069]/g, ""), item.getField("year", false, true)].filter(Boolean).join(", ");
+	// A source that is only in a Word document has no short form of its authors
+	let who = item.firstCreator || item.getCreators()[0]?.lastName || "";
+	return [who.replace(/[\u2068\u2069]/g, ""), item.getField("year", false, true)].filter(Boolean).join(", ");
 }
