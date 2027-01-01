@@ -188,7 +188,26 @@
 .pcs-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
 .pcs-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pcs-head span { flex: none; max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-inline-end: auto; color: var(--fill-secondary, GrayText); }
-.pcs-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0 5px 8px; margin-bottom: 4px; border-inline-start: 3px solid var(--pc); }
+.pcs-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 8px; margin-bottom: 4px; border-inline-start: 3px solid var(--pc); }
 .pcs-row > button { min-width: 52px; }
 .pcs-row > div { flex: 1; min-width: 0; line-height: 1.45; overflow-wrap: anywhere; }
 .pcs-comment, .pcs-none { color: var(--fill-secondary, GrayText); }
+.pcs-sentence { padding: 2px 16px 6px 4px; }
+.pcs-sentence label { display: flex; align-items: flex-start; gap: 8px; color: var(--fill-secondary, GrayText); }
+.pcs-sentence textarea { flex: 1; min-width: 0; resize: none; padding: 3px 6px; border: 1px solid color-mix(in srgb, var(--fill-primary) 18%, transparent); border-radius: 5px; background: var(--material-background, Field); color: var(--fill-primary, FieldText); font: inherit; line-height: 1.35; }
+.pcs-quotes div { margin-top: 3px; }
+.pcs-ok { color: color-mix(in srgb, #2ea87e 75%, var(--fill-primary)); }
+.pcs-warn { color: color-mix(in srgb, #d9730d 80%, var(--fill-primary)); }
+.pcs-near { color: var(--accent-blue, #4072e5); }
+.pcs-note { display: inline-block; margin-inline-end: 12px; font-size: .9em; font-weight: 600; }
+.pcs-row.main.linked { background: color-mix(in srgb, #2ea87e 9%, transparent); }
+#paper-columns-sources .pcs-row > .pcs-actions { flex: none; display: flex; gap: 4px; }
+/* Only the page looks like a button at first; the commands of less likely highlights show up when they are needed */
+#paper-columns-sources .pcs-head button, #paper-columns-sources .pcs-more { border-color: transparent; color: var(--accent-blue, #4072e5); }
+#paper-columns-sources .pcs-more { margin: 2px 0 4px; }
+#paper-columns-sources .pcs-link { min-width: 58px; }
+.pcs-row:not(.main) .pcs-actions { opacity: 0; }
+.pcs-row:is(:hover, :focus-within) .pcs-actions { opacity: 1; }
+.pcs-row.main { background: color-mix(in srgb, var(--accent-blue, #4072e5) 7%, transparent); }
+#paper-columns-sources button:disabled { opacity: .55; }
+#paper-columns-sources [hidden] { display: none; }

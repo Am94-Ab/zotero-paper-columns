@@ -3,9 +3,9 @@
     "paper-columns@local.plugin": {
       "updates": [
         {
-          "version": "1.7.0",
-          "update_link": "https://github.com/Am94-Ab/zotero-paper-columns/releases/download/v1.7.0/paper-columns-1.7.0.xpi",
-          "update_hash": "sha256:61f79811b133a872e0a6115fd4343bd9344498a1b405e590e17bbf17d3a85667",
+          "version": "1.8.0",
+          "update_link": "https://github.com/Am94-Ab/zotero-paper-columns/releases/download/v1.8.0/paper-columns-1.8.0.xpi",
+          "update_hash": "sha256:7c9e89740bb82a397b455f5473491d26b167f02964d9ea4417a960719bb80011",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",

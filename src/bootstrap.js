@@ -800,7 +800,7 @@ class PaperColumns {
 function install() {}
 
 async function startup({ id, rootURI }) {
-	for (let file of ["dialog", "filter", "export", "backup", "charts", "insight", "translate", "editor", "cite"]) Services.scriptloader.loadSubScript(`${rootURI}${file}.js`, this);
+	for (let file of ["dialog", "filter", "export", "backup", "charts", "insight", "translate", "editor", "match", "cite"]) Services.scriptloader.loadSubScript(`${rootURI}${file}.js`, this);
 	PC = new PaperColumns(id, rootURI);
 	Zotero.PaperColumns = PC;
 	for (let window of Zotero.getMainWindows()) PC.addToWindow(window);

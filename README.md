@@ -11,7 +11,7 @@ It grew out of the everyday work on a systematic literature review.
 - Filters on every column header, as in Excel: Title, Creator, Year and the other Zotero columns, the columns of this plugin, and those of other plugins.
 - Thirteen ready-made columns that you set by clicking a cell. You can rename, recolour, reorder, add or remove any of them.
 - A separate set of topics and research questions for each research project, in the same library.
-- The sources of a citation and their highlights, shown when you edit the citation in Word, to check your sentence against the original.
+- Checking a citation in Word: the window for editing a citation shows which highlight of the source your sentence is based on, and whether a quotation matches the original word for word.
 - A dashboard with charts, an evidence map and a list of missing information.
 - A matrix that links each paper to the research questions it answers.
 - Export to Excel, CSV or Word, with your highlights and comments if you want them.
@@ -80,16 +80,19 @@ The toolbar button also filters by one value of a column with a single click, fo
 
 ### Checking a citation in Word
 
-Put the cursor on a citation in Word and click **Add/Edit Citation**, as usual. Below the citation, the window lists each cited source with the text you highlighted in its PDF, the page and your comment.
+Put the cursor on a citation in Word and click **Add/Edit Citation**, as usual. Below the citation, the window shows your sentence and, for each cited source, the highlight that the sentence is most likely based on. This helps when you cite the same paper in several places and no longer know which passage each sentence comes from.
 
-![Citation window with the cited sources and their highlights](images/citation-highlights.png)
+![Citation window with the sentence and the closest highlight](images/citation-highlights.png)
 
-- Click the page, for example **p. 7**, to open the PDF at that highlight.
-- **Show in Zotero** selects the source in your library, and **Open PDF** opens its file.
-- A source that is stored only in the document, for example one cited by a co-author, is marked as not linked to your library.
-- Click **Cited sources** to fold the list. It stays folded the next time.
+- **Your sentence:** in Word for Windows, the plugin reads the sentence around the citation. It only reads it: nothing in the document changes and nothing is sent anywhere. In other word processors, or if the sentence is not found, paste or type it into the box.
+- **Closest to your sentence:** the highlight whose text or comment shares the most words and numbers with your sentence, so an Arabic or other comment counts too. It is a suggestion, so read it before you rely on it. The other highlights are behind **Show other highlights**.
+- **Link:** once you have checked a highlight, click **Link**. The window remembers it for this citation and shows it first next time, even after you reword the sentence. A highlight that is linked to another citation says so.
+- **Quotations:** text in quotation marks is looked up word for word in the highlights and in the text of the PDF. A quotation that differs from the source is reported.
+- **Cites other works:** a highlight that itself cites other papers, for example with "[4, 21]", is marked as a reminder to cite the original work.
+- **Cite page** adds the page of the highlight to the citation. Click the page, for example **p. 7**, to open the PDF at that highlight.
+- **Show in Zotero** selects the source in your library, and **Open PDF** opens its file. A source that is stored only in the document is marked as not linked to your library.
 
-The list shows all highlights of a source, because Word does not store which of them a sentence is based on. Press Esc to close the window without changing the citation.
+Links are kept in Zotero's settings, not in the document or in your items. Press Esc to close the window without changing the citation. Click **Cited sources** to fold the whole panel.
 
 ### Research dashboard
 

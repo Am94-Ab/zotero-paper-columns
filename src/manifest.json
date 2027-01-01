@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Paper Columns",
-  "version": "1.7.0",
-  "description": "Spreadsheet-like filters on every column, and coloured columns for reading status, priority, aspect, paper type, review decisions and key findings, the highlights of each cited source in the Word citation window, with a research question matrix, a dashboard, export to Excel, CSV and Word, backup, and Google translation in the reader.",
+  "version": "1.8.0",
+  "description": "Spreadsheet-like filters on every column, and coloured columns for reading status, priority, aspect, paper type, review decisions and key findings, the highlight that each sentence cites, shown in the Word citation window, with a research question matrix, a dashboard, export to Excel, CSV and Word, backup, and Google translation in the reader.",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "applications": {
     "zotero": {
